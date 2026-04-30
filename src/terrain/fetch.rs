@@ -47,7 +47,6 @@ pub struct FetchConfig {
     pub stac_search_url: String,
     pub radius_km: f64,
     pub output_size: usize,
-    pub ssl_verify: bool,
 }
 
 impl FetchConfig {
@@ -66,39 +65,10 @@ impl FetchConfig {
                 .ok()
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(4096),
-            ssl_verify: std::env::var("SSL_VERIFY")
-                .map(|v| v.to_lowercase() != "false")
-                .unwrap_or(true),
         })
     }
 }
 
-// ─── HTTP agent ───────────────────────────────────────────────────────────────
-
-fn build_agent(ssl_verify: bool) -> ureq::Agent {
-    #[cfg(feature = "insecure-tls")]
-    if !ssl_verify {
-        use std::sync::Arc;
-        let connector = native_tls::TlsConnector::builder()
-            .danger_accept_invalid_certs(true)
-            .build()
-            .expect("TLS connector");
-        return ureq::AgentBuilder::new()
-            .tls_connector(Arc::new(connector))
-            .build();
-    }
-
-    #[cfg(not(feature = "insecure-tls"))]
-    if !ssl_verify {
-        warn!(
-            "[fetch] SSL_VERIFY=false requested but the `insecure-tls` feature is not enabled; \
-             using verified TLS. Rebuild with `cargo build --features insecure-tls` to allow \
-             self-signed certs."
-        );
-    }
-
-    ureq::agent()
-}
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────
 
@@ -1108,7 +1078,7 @@ pub fn fetch_terrain(lat: f64, lon: f64) -> Result<TerrainRawData, String> {
         return Ok(cached);
     }
 
-    let agent = build_agent(config.ssl_verify);
+    let agent = ureq::agent();
 
     info!("[terrain_fetch] lat={lat}, lon={lon}");
 

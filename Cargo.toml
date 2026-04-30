@@ -13,14 +13,6 @@ dotenvy = "0.15"
 rayon = "1"
 indicatif = "0.17"
 
-[features]
-# Enable to allow SSL_VERIFY=false in .env (requires native-tls).
-insecure-tls = ["native-tls"]
-
-[dependencies.native-tls]
-version = "0.2"
-optional = true
-
 # Speed up compile times in debug mode
 [profile.dev]
 opt-level = 1
