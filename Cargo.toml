@@ -1,0 +1,29 @@
+[package]
+name = "frontend"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.18.1"
+ureq = "2"
+flate2 = "1"
+proj4rs = "0.1"
+serde_json = "1"
+dotenvy = "0.15"
+rayon = "1"
+indicatif = "0.17"
+
+[features]
+# Enable to allow SSL_VERIFY=false in .env (requires native-tls).
+insecure-tls = ["native-tls"]
+
+[dependencies.native-tls]
+version = "0.2"
+optional = true
+
+# Speed up compile times in debug mode
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
