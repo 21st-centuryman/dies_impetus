@@ -8,6 +8,7 @@ mod units;
 use bevy::prelude::*;
 use terrain::{DEFAULT_LAT, DEFAULT_LON, TerrainPlugin};
 use theme::ThemePlugin;
+use physics::PhysicsPlugin;
 
 fn main() {
     App::new()
@@ -20,5 +21,6 @@ fn main() {
         }))
         .add_plugins(ThemePlugin)
         .add_plugins(TerrainPlugin)
+        .add_plugins(PhysicsPlugin)
         .run();
 }

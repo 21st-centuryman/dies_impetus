@@ -54,10 +54,10 @@ impl FetchConfig {
     pub fn from_env() -> Result<Self, String> {
         Ok(Self {
             token_url: std::env::var("STAC_TOKEN_URL")
-                .map_err(|_| "STAC_TOKEN_URL not set — check frontend/.env")?,
-            secret: std::env::var("SECRET").map_err(|_| "SECRET not set — check frontend/.env")?,
+                .map_err(|_| "STAC_TOKEN_URL not set — check .env")?,
+            secret: std::env::var("SECRET").map_err(|_| "SECRET not set — check .env")?,
             stac_search_url: std::env::var("STAC_SEARCH_URL")
-                .map_err(|_| "STAC_SEARCH_URL not set — check frontend/.env")?,
+                .map_err(|_| "STAC_SEARCH_URL not set — check .env")?,
             radius_km: std::env::var("RADIUS_KM")
                 .ok()
                 .and_then(|v| v.parse().ok())
@@ -1088,7 +1088,11 @@ fn load_cache(path: &std::path::Path) -> Option<TerrainRawData> {
         .chunks_exact(4)
         .map(|c| f32::from_le_bytes(c.try_into().unwrap()))
         .collect();
-    Some(TerrainRawData { heights, width, height })
+    Some(TerrainRawData {
+        heights,
+        width,
+        height,
+    })
 }
 
 // ─── Public entry point ───────────────────────────────────────────────────────
@@ -1158,8 +1162,10 @@ pub fn fetch_terrain(lat: f64, lon: f64) -> Result<TerrainRawData, String> {
     let merge_bar = make_bar(tiles.len() as u64, "Reprojecting tiles");
     let mut heights = merge_and_reproject(&tiles, bbox, config.output_size, &merge_bar)?;
     merge_bar.finish_and_clear();
-    info!("[terrain] {}/{} tiles loaded, coverage: {:.1}%",
-        tiles.len(), n_urls,
+    info!(
+        "[terrain] {}/{} tiles loaded, coverage: {:.1}%",
+        tiles.len(),
+        n_urls,
         100.0 * heights.iter().filter(|v| v.is_finite()).count() as f32 / heights.len() as f32
     );
 
