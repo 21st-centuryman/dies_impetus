@@ -1,14 +1,11 @@
-mod behavior;
-mod gym;
 mod physics;
 mod terrain;
 mod theme;
-mod units;
 
 use bevy::prelude::*;
+use physics::PhysicsPlugin;
 use terrain::{DEFAULT_LAT, DEFAULT_LON, TerrainPlugin};
 use theme::ThemePlugin;
-use physics::PhysicsPlugin;
 
 fn main() {
     App::new()
