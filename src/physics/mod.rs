@@ -1,4 +1,4 @@
-mod camera;
+pub mod camera;
 
 use bevy::prelude::*;
 use camera::CameraPlugin;

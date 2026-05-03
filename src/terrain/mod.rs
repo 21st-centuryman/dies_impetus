@@ -8,7 +8,7 @@ pub use state::TerrainState;
 
 use std::{sync::Arc, thread};
 use bevy::prelude::*;
-use crate::theme::{self, Theme};
+use crate::theme::{Theme, css_vars::CssVars};
 
 // ─── Shared constants ─────────────────────────────────────────────────────────
 
@@ -29,9 +29,9 @@ pub const CONTOUR_SPACING: f32 = HEIGHT_SCALE / 14.0;
 
 // ─── Plugin ───────────────────────────────────────────────────────────────────
 
-pub struct TerrainPlugin;
+pub struct LantmäterietPlugin;
 
-impl Plugin for TerrainPlugin {
+impl Plugin for LantmäterietPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins(MaterialPlugin::<TerrainMaterial>::default())
             .init_resource::<TerrainState>()
@@ -61,6 +61,7 @@ fn apply_terrain(
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<TerrainMaterial>>,
     theme: Res<Theme>,
+    css: Res<CssVars>,
 ) {
     let mut lock = state.pending.lock().unwrap();
     let Some(result) = lock.take() else { return };
@@ -75,12 +76,20 @@ fn apply_terrain(
             let mesh = mesh::build_terrain_mesh(&data);
             let mesh_h = meshes.add(mesh);
 
-            let t = if *theme == Theme::Light { theme::light_theme() } else { theme::dark_theme() };
+            let is_dark = *theme == Theme::Dark;
+            let (gk, ck) = if is_dark {
+                ("--terrain-ground-dark",  "--terrain-contour-dark")
+            } else {
+                ("--terrain-ground-light", "--terrain-contour-light")
+            };
+            let ground  = css.hex_vec3(gk, if is_dark { Vec3::new(0.192, 0.208, 0.263) } else { Vec3::new(0.863, 0.878, 0.910) });
+            let contour = css.hex_vec3(ck, if is_dark { Vec3::new(0.380, 0.416, 0.525) } else { Vec3::ONE });
+
             let mat_h = materials.add(TerrainMaterial {
                 data: TerrainMaterialData {
                     params: Vec4::new(CONTOUR_SPACING, 0.0, 0.0, 0.0),
-                    ground_color: Vec4::new(t.ground.x, t.ground.y, t.ground.z, 0.0),
-                    contour_color: Vec4::new(t.contour.x, t.contour.y, t.contour.z, 0.0),
+                    ground_color:  Vec4::new(ground.x,  ground.y,  ground.z,  0.0),
+                    contour_color: Vec4::new(contour.x, contour.y, contour.z, 0.0),
                 },
             });
 

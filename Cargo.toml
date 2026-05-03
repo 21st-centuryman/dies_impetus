@@ -1,10 +1,13 @@
 [package]
-name = "dies_impetus"
+name = "Dies_Impetus"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
 bevy = "0.18.1"
+bevy_flair = "0.7"
+resvg = "0.44"
+milsymbol-rs = "0.3.0"
 ureq = "2"
 flate2 = "1"
 proj4rs = "0.1"
@@ -12,8 +15,17 @@ serde_json = "1"
 dotenvy = "0.15"
 rayon = "1"
 indicatif = "0.17"
+bevy_rapier3d = {version = "0.33", features = ["simd-stable", "parallel"]}
+bevy_renet = "4.0"
 
-# Speed up compile times in debug mode
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.9"
+
+[package.metadata.bundle]
+name = "Dies Impetus"
+identifier = "com.yourname.dies_impetus"
+resources = ["assets"]
+
 [profile.dev]
 opt-level = 1
 

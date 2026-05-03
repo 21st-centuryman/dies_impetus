@@ -1,0 +1,415 @@
+/* Catpucchin colors */
+/* ── Mocha (dark) — default ─────────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg-base: #313244;
+
+  /* ── Affiliation colors ─────────────────────────────────────────────────── */
+  --aff-friend:  rgba(129, 225, 255, 0.85);
+  --aff-hostile: rgba(247, 128, 128, 0.85);
+  --aff-neutral: rgba(171, 255, 171, 0.85);
+  --aff-unknown: rgba(254, 255, 128, 0.85);
+
+  /* ── Terrain mesh colors ─────────────────────────────────────────────────── */
+  --terrain-ground-light:  #DCE0E8;
+  --terrain-contour-light: #FFFFFF;
+  --terrain-ground-dark:   #313543;
+  --terrain-contour-dark:  #616A86;
+
+  /* ── Header buttons ──────────────────────────────────────────────────────── */
+  --btn-idle-light:  rgba(26, 26, 36, 0.72);
+  --btn-hover-light: rgba(46, 46, 61, 0.88);
+  --btn-text-light:  rgb(242, 242, 247);
+  --btn-idle-dark:   rgba(217, 222, 235, 0.12);
+  --btn-hover-dark:  rgba(217, 222, 235, 0.22);
+  --btn-text-dark:   rgb(204, 214, 235);
+
+  /* ── Banner SVG label ────────────────────────────────────────────────────── */
+  --banner-label-size: 14;
+  --banner-label-font: Arial;
+  --banner-label-fill: black;
+  --bg-raised: #45475a;
+  --bg-overlay: #585b70;
+
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-muted: #7f849c;
+
+  --border-default: #7f849c;
+  --border-subtle: #585b70;
+
+  --action-primary: #94e2d5;
+  --action-cta: #89dceb;
+  --action-cta-hover: #89b4fa;
+
+  --danger-text: #f38ba8;
+  --danger-border: rgba(243, 139, 168, 0.50);
+  --danger-bg-hover: rgba(243, 139, 168, 0.15);
+  --danger-bg-active: rgba(243, 139, 168, 0.25);
+
+  --overlay-hover: rgba(205, 214, 244, 0.08);
+}
+
+/* ── Latte (light) ──────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-base: #ccd0da;
+  --bg-raised: #bcc0cc;
+  --bg-overlay: #acb0be;
+
+  --text-primary: #4c4f69;
+  --text-secondary: #6c6f85;
+  --text-muted: #8c8fa1;
+
+  --border-default: #8c8fa1;
+  --border-subtle: #acb0be;
+
+  --action-primary: #179299;
+  --action-cta: #04a5e5;
+  --action-cta-hover: #1e66f5;
+
+  --danger-text: #d20f39;
+  --danger-border: rgba(210, 15, 57, 0.45);
+  --danger-bg-hover: rgba(210, 15, 57, 0.12);
+  --danger-bg-active: rgba(210, 15, 57, 0.22);
+
+  --overlay-hover: rgba(76, 79, 105, 0.08);
+}
+
+/* 
+------------------------------------------------------------------------ 
+PANELS
+------------------------------------------------------------------------ 
+*/
+
+/* ── Scene panel ───────────────────────────────────────────────────────── */
+.scene-panel {
+  flex-direction: column;
+  width: 268px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-base);
+}
+
+/* ── Title / drag bar ───────────────────────────────────────────────────── */
+.drag-bar {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-raised);
+  border-radius: 12px 12px 0 0;
+}
+
+.panel-title {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.close-btn {
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 14px;
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--overlay-hover);
+  }
+}
+
+/* ── Section label ──────────────────────────────────────────────────────── */
+.section-label-row {
+  padding: 10px 14px 2px 14px;
+}
+
+.section-label {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+/* ── Dropdown wrapper ───────────────────────────────────────────────────── */
+.dropdown-wrapper {
+  width: 100%;
+  height: 44px;
+  padding: 2px 12px;
+}
+
+/* ── Dropdown header ────────────────────────────────────────────────────── */
+.dropdown-header {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--overlay-hover);
+  }
+}
+
+.dropdown-label {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.dropdown-caret {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* ── Dropdown list ──────────────────────────────────────────────────────── */
+.dropdown-list {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background-color: var(--bg-overlay);
+  overflow: hidden;
+}
+
+/* ── Search bar ─────────────────────────────────────────────────────────── */
+.search-bar {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-raised);
+}
+
+.search-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* ── Dropdown option ──────────────────────────��─────────────────────────── */
+.dropdown-option {
+  width: 100%;
+  height: 36px;
+  padding: 0 14px;
+  align-items: center;
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--overlay-hover);
+  }
+}
+
+.option-text {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.aff-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  background-color: var(--border-subtle);
+}
+
+/* ── Action buttons section ─────────────────────────────────────────────── */
+.action-section {
+  padding: 12px;
+  flex-direction: column;
+  row-gap: 8px;
+}
+
+/* ── Place button ───────────────────────────────────────────────────────── */
+.place-btn {
+  width: 100%;
+  height: 40px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  background-color: var(--action-cta);
+
+  &:hover {
+    background-color: var(--action-cta-hover);
+  }
+}
+
+.place-btn-active {
+  background-color: var(--action-cta-hover);
+}
+
+.place-btn-label {
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+/* ── Clear scene button ─────────────────────────────────────────────────── */
+.clear-btn {
+  width: 100%;
+  height: 36px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 18px;
+  border: 1px solid var(--danger-border);
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--danger-bg-hover);
+  }
+
+  &:active {
+    background-color: var(--danger-bg-active);
+  }
+}
+
+.clear-text {
+  font-size: 13px;
+  color: var(--danger-text);
+}
+
+/* ── Height row ─────────────────────────────────────────────────────────── */
+.height-row {
+  width: 100%;
+  padding: 8px 14px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.height-controls {
+  align-items: center;
+  column-gap: 10px;
+}
+
+.height-value {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* ── Small +/- buttons ──────────────────────────────────────────────────── */
+.small-btn {
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--overlay-hover);
+  }
+}
+
+.small-btn-icon {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+/* ── Inspect panel ──────────────────────────────────────────────────────── */
+.inspect-panel {
+  flex-direction: column;
+  width: 200px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--bg-base);
+  overflow: hidden;
+}
+
+.inspect-drag-bar {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-raised);
+}
+
+.inspect-title {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.inspect-handle {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.inspect-content {
+  flex-direction: column;
+  padding: 12px;
+  row-gap: 6px;
+}
+
+.aff-row {
+  align-items: center;
+  column-gap: 6px;
+}
+
+.aff-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.inspect-coord {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Affiliation dot classes ─────────────────────────────────────────────── */
+.aff-dot-friend,
+.aff-dot-hostile,
+.aff-dot-neutral,
+.aff-dot-unknown {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.aff-dot-friend  { background-color: var(--aff-friend); }
+.aff-dot-hostile { background-color: var(--aff-hostile); }
+.aff-dot-neutral { background-color: var(--aff-neutral); }
+.aff-dot-unknown { background-color: var(--aff-unknown); }
+
+/* ── Header buttons (light theme) ───────────────────────────────────────── */
+.header-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  background-color: var(--btn-idle-light);
+
+  &:hover {
+    background-color: var(--btn-hover-light);
+  }
+}
+
+/* ── Header buttons (dark theme) ────────────────────────────────────────── */
+.header-btn-dark {
+  padding: 6px 12px;
+  border-radius: 4px;
+  background-color: var(--btn-idle-dark);
+
+  &:hover {
+    background-color: var(--btn-hover-dark);
+  }
+}
+
+.header-btn-label {
+  font-size: 13px;
+  color: var(--btn-text-light);
+}
+
+.header-btn-label-dark {
+  font-size: 13px;
+  color: var(--btn-text-dark);
+}

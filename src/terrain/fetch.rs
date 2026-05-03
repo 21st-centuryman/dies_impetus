@@ -1026,7 +1026,8 @@ fn cache_path(lat: f64, lon: f64, radius_km: f64, output_size: usize) -> std::pa
         "{:.3}_{:.3}_{:.1}km_{}px.bin",
         lat, lon, radius_km, output_size
     );
-    std::path::PathBuf::from("cache").join(filename)
+    let base = std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."));
+    base.join("cache").join(filename)
 }
 
 fn save_cache(path: &std::path::Path, data: &TerrainRawData) -> Result<(), String> {
